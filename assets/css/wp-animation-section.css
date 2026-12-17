@@ -1,0 +1,111 @@
+.wp-animation-section {
+    position: relative;
+    width: 100%;
+    min-height: 150vh;
+    overflow: hidden;
+    background: #040404;
+    color: #ffffff;
+}
+
+.wp-animation-section__background {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(255,255,255,0.12), transparent 42%),
+        linear-gradient(180deg, #0b0b0b 0%, #050505 100%);
+    pointer-events: none;
+}
+
+.wp-animation-section__frame-wrap {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.wp-animation-section__frames {
+    position: absolute;
+    inset: 0;
+}
+
+.wp-animation-frame-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    will-change: opacity;
+}
+
+.wp-animation-frame-item.is-visible {
+    opacity: 1;
+}
+
+.wp-animation-frame-image {
+    width: 100%;
+    max-width: 1600px;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.wp-animation-section__copy-root {
+    position: absolute;
+    left: 3rem;
+    bottom: 3rem;
+    z-index: 2;
+    max-width: 420px;
+    pointer-events: none;
+}
+
+.wp-animation-section__copy-slide {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+}
+
+.wp-animation-section__copy-slide.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.wp-animation-section__copy-slide h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 3vw, 3.25rem);
+    line-height: 1.05;
+    color: #ffffff;
+}
+
+.wp-animation-section__copy-slide p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+@media (max-width: 900px) {
+    .wp-animation-section__copy-root {
+        left: 1.5rem;
+        right: 1.5rem;
+        bottom: 2rem;
+        max-width: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .wp-animation-section {
+        min-height: 140vh;
+    }
+
+    .wp-animation-section__copy-slide h2 {
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+    }
+}
